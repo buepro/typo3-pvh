@@ -1,6 +1,7 @@
 # Folders
 .build/
 .idea/
+.ddev/share-providers/
 Documentation-GENERATED-temp/
 config/
 var/
