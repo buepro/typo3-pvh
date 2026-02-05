@@ -11,13 +11,13 @@ $EM_CONF[$_EXTKEY] = [
     'title' => 'PVH: Pizpalue View Helpers',
     'description' => 'A collection of view helpers used by pizpalue. Contains copies from vhs view helpers by Claus Due.',
     'category' => 'misc',
-    'version' => '3.1.1-dev',
+    'version' => '4.0.0-dev',
     'state' => 'stable',
     'author' => 'Roman Büchler',
     'author_email' => 'rb@buechler.pro',
     'constraints' => [
         'depends' => [
-            'typo3' => '12.4.22-13.99.99',
+            'typo3' => '13.4.0-14.99.99',
         ],
     ],
     'autoload' => [

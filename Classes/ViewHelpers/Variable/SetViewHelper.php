@@ -95,6 +95,7 @@ class SetViewHelper extends AbstractViewHelper
             if (false === $variableProvider->exists($objectName)) {
                 return null;
             }
+            /** @var array|object $object */
             $object = $variableProvider->get($objectName);
             try {
                 ObjectAccess::setProperty($object, $path, $value);

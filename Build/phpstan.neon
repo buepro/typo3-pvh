@@ -2,13 +2,13 @@ includes:
 - %currentWorkingDirectory%/.build/vendor/phpstan/phpstan-phpunit/extension.neon
 - %currentWorkingDirectory%/.build/vendor/phpstan/phpstan-strict-rules/rules.neon
 - %currentWorkingDirectory%/.build/vendor/phpstan/phpstan-deprecation-rules/rules.neon
-- %currentWorkingDirectory%/.build/vendor/friendsoftypo3/phpstan-typo3/extension.neon
 - %currentWorkingDirectory%/Build/phpstan-baseline.neon
 - %currentWorkingDirectory%/Build/phpstan-baseline-github.neon
 
 parameters:
 	level: max
 	reportUnmatchedIgnoredErrors: false
+	treatPhpDocTypesAsCertain: false
 
 	ignoreErrors:
 		- identifier: missingType.iterableValue

@@ -154,10 +154,11 @@ class EliminateViewHelper extends AbstractViewHelper
             $subjects = (array) preg_split('//u', $characters, 0, PREG_SPLIT_NO_EMPTY);
         }
         foreach ($subjects as $subject) {
+            /** @var string $subject */
             if (true === $caseSensitive) {
-                $content = str_replace($subject, '', $content);
+                $content = str_replace((string) $subject, '', $content);
             } else {
-                $content = str_ireplace($subject, '', $content);
+                $content = str_ireplace((string) $subject, '', $content);
             }
         }
         return $content;
@@ -177,10 +178,11 @@ class EliminateViewHelper extends AbstractViewHelper
             $subjects = explode(',', $strings);
         }
         foreach ($subjects as $subject) {
+            /** @var string $subject */
             if (true === $caseSensitive) {
-                $content = str_replace($subject, '', $content);
+                $content = str_replace((string) $subject, '', $content);
             } else {
-                $content = str_ireplace($subject, '', $content);
+                $content = str_ireplace((string) $subject, '', $content);
             }
         }
         return $content;

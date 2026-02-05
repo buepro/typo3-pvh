@@ -30,12 +30,12 @@ class ContainsViewHelper extends AbstractConditionViewHelper
         $this->registerArgument('needle', 'string', 'need', true);
     }
 
-    /**
-     * @param ?array $arguments
-     * @return bool
-     */
-    public static function verdict($arguments, RenderingContextInterface $renderingContext)
+    public static function verdict(array $arguments, RenderingContextInterface $renderingContext): bool
     {
-        return is_array($arguments) && false !== strpos((string) $arguments['haystack'], (string) $arguments['needle']);
+        /** @var string $haystack */
+        $haystack = $arguments['haystack'];
+        /** @var string $needle */
+        $needle = $arguments['needle'];
+        return strpos((string) $haystack, (string) $needle) !== false;
     }
 }

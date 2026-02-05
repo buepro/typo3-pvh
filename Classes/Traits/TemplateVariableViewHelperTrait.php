@@ -38,8 +38,10 @@ trait TemplateVariableViewHelperTrait
         $result
     ) {
         if (isset($arguments['as']) && $arguments['as'] !== '') {
+            /** @var string $as */
+            $as = $arguments['as'];
             $variableProvider = $renderingContext->getVariableProvider();
-            $variableProvider->add($arguments['as'], $result);
+            $variableProvider->add((string) $as, $result);
             return '';
         }
         return $result ?? '';
