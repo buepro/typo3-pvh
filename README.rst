@@ -1,14 +1,10 @@
-.. image:: https://img.shields.io/badge/TYPO3-13-orange.svg
-   :alt: TYPO3 13
-   :target: https://get.typo3.org/version/13
+.. raw:: html
 
-.. image:: https://img.shields.io/badge/TYPO3-12-orange.svg
-   :alt: TYPO3 12
-   :target: https://get.typo3.org/version/12
+   <div style="display: flex;">
+      <img src="https://img.shields.io/badge/TYPO3-13-orange.svg" />
+      <img src="https://img.shields.io/badge/TYPO3-14-orange.svg" />
+   </div>
 
-.. image:: https://github.com/buepro/typo3-pvh/workflows/CI/badge.svg
-   :alt: Continuous Integration Status
-   :target: https://github.com/buepro/typo3-pvh/actions?query=workflow%3ACI
 
 =======================
 TYPO3 extension ``pvh``
@@ -24,7 +20,7 @@ This extension provides view helpers for the extension
 new TYPO3 LTS releases promptly. It contains copies from the great
 `vhs extensions by Claus Due <https://github.com/FluidTYPO3/vhs>`__.
 
-:Repository:  https://github.com/buepro/typo3-pvh
+:Repository:  https://codeberg.org/buepro/typo3-pvh
 :Read online: https://docs.typo3.org/p/buepro/typo3-pvh/main/en-us/
 :TER:         https://extensions.typo3.org/extension/pvh
 

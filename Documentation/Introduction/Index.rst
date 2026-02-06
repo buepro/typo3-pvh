@@ -1,16 +1,13 @@
 .. include:: /Includes.rst.txt
 
+.. image:: https://img.shields.io/badge/TYPO3-14-orange.svg
+   :alt: TYPO3 14
+   :target: https://get.typo3.org/version/14
+
 .. image:: https://img.shields.io/badge/TYPO3-13-orange.svg
    :alt: TYPO3 13
    :target: https://get.typo3.org/version/13
 
-.. image:: https://img.shields.io/badge/TYPO3-12-orange.svg
-   :alt: TYPO3 12
-   :target: https://get.typo3.org/version/12
-
-.. image:: https://github.com/buepro/typo3-pvh/workflows/CI/badge.svg
-   :alt: Continuous Integration Status
-   :target: https://github.com/buepro/typo3-pvh/actions?query=workflow%3ACI
 
 =============================================
 Introduction

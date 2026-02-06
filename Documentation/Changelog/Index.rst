@@ -7,7 +7,7 @@
 Changelog
 =========
 
-The project changes can as well be looked up at `Github <https://github.com/buepro/typo3-pvh/commits/main>`__.
+The project changes can as well be looked up at `Codeberg <https://codeberg.org/buepro/typo3-pvh/commits/branch/main>`__.
 
 Releases
 ========
