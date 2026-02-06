@@ -10,6 +10,9 @@ GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 NC='\033[0m' # No color
 
+# Variable to track the current PHP version
+current_php_version=""
+
 # Function to test one parameter set
 test_combination() {
     local php_version=$1
@@ -19,24 +22,27 @@ test_combination() {
     echo -e "${YELLOW}Start tests for PHP $php_version and TYPO3 $typo3_version${NC}"
     echo -e "${YELLOW}========================================${NC}"
 
-    # Set PHP-version
-    echo -e "${YELLOW}Set PHP-version to $php_version...${NC}"
-    ddev config --php-version="$php_version" || {
-        echo -e "${RED}Error: PHP-version could not be set to $php_version${NC}";
-        return 1;
-    }
+    # Set PHP-version if it has changed
+    if [[ "$php_version" != "$current_php_version" ]]; then
+        echo -e "${YELLOW}Set PHP-version to $php_version...${NC}"
+        ddev config --php-version="$php_version" || {
+            echo -e "${RED}Error: PHP-version could not be set to $php_version${NC}";
+            return 1;
+        }
+        current_php_version="$php_version"
 
-    # Restart DDEV
-    echo -e "${YELLOW}Restart DDEV ...${NC}"
-    ddev restart || {
-        echo -e "${RED}Error: DDEV did not restart${NC}";
-        return 1;
-    }
+        # Restart DDEV only if PHP version changed
+        echo -e "${YELLOW}Restart DDEV ...${NC}"
+        ddev restart || {
+            echo -e "${RED}Error: DDEV did not restart${NC}";
+            return 1;
+        }
+    fi
 
     # Set TYPO3-version in composer.json
     echo -e "${YELLOW}Set TYPO3-version to $typo3_version...${NC}"
-    ddev exec composer require --dev "typo3/cms-core:$typo3_version.*" --no-update || {
-        echo -e "${RED}Error: Unable to set TYPO3-version to $typo3_version setzen${NC}";
+    ddev exec composer require --dev "typo3/cms-core:^$typo3_version" --no-update || {
+        echo -e "${RED}Error: Unable to set TYPO3-version to $typo3_version${NC}";
         return 1;
     }
 
@@ -57,12 +63,12 @@ test_combination() {
     echo -e "${GREEN}Test for PHP $php_version and TYPO3 $typo3_version successful!${NC}"
 }
 
-# Hauptschleife
-for typo3_version in "${TYPO3_VERSIONS[@]}"; do
-    for php_version in "${PHP_VERSIONS[@]}"; do
+# Main loop
+for php_version in "${PHP_VERSIONS[@]}"; do
+    for typo3_version in "${TYPO3_VERSIONS[@]}"; do
         test_combination "$php_version" "$typo3_version" || {
             echo -e "${RED}===============================${NC}"
-            echo -e "${RED}Test run aborted due to failure${NC}";
+            echo -e "${RED}Test run aborted due to failure${NC}"
             echo -e "${RED}===============================${NC}"
             exit 1;
         }
@@ -70,5 +76,5 @@ for typo3_version in "${TYPO3_VERSIONS[@]}"; do
 done
 
 echo -e "${GREEN}===============================${NC}"
-echo -e "${GREEN}All tests successful terminated${NC}"
+echo -e "${GREEN}All tests successful terminate${NC}"
 echo -e "${GREEN}===============================${NC}"
