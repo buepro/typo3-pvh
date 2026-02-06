@@ -1,13 +1,37 @@
 parameters:
 	ignoreErrors:
 		-
+			message: '#^PHPDoc type bool\|null of property Buepro\\Pvh\\ViewHelpers\\Iterator\\MergeViewHelper\:\:\$escapeChildren is not the same as PHPDoc type bool of overridden property TYPO3Fluid\\Fluid\\Core\\ViewHelper\\AbstractViewHelper\:\:\$escapeChildren\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: ../Classes/ViewHelpers/Iterator/MergeViewHelper.php
+
+		-
 			message: '#^Negated boolean expression is always false\.$#'
 			identifier: booleanNot.alwaysFalse
 			count: 1
 			path: ../Classes/ViewHelpers/Iterator/RandomViewHelper.php
 
 		-
+			message: '#^PHPDoc type bool\|null of property Buepro\\Pvh\\ViewHelpers\\Iterator\\RandomViewHelper\:\:\$escapeChildren is not the same as PHPDoc type bool of overridden property TYPO3Fluid\\Fluid\\Core\\ViewHelper\\AbstractViewHelper\:\:\$escapeChildren\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: ../Classes/ViewHelpers/Iterator/RandomViewHelper.php
+
+		-
+			message: '#^PHPDoc type bool\|null of property Buepro\\Pvh\\ViewHelpers\\Transform\\FlexformViewHelper\:\:\$escapeChildren is not the same as PHPDoc type bool of overridden property TYPO3Fluid\\Fluid\\Core\\ViewHelper\\AbstractViewHelper\:\:\$escapeChildren\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: ../Classes/ViewHelpers/Transform/FlexformViewHelper.php
+
+		-
 			message: '#^Loose comparison via "\=\=" is not allowed\.$#'
 			identifier: equal.notAllowed
 			count: 1
 			path: ../Classes/ViewHelpers/Variable/GetViewHelper.php
+
+		-
+			message: '#^PHPDoc type bool\|null of property Buepro\\Pvh\\ViewHelpers\\Variable\\SetViewHelper\:\:\$escapeChildren is not the same as PHPDoc type bool of overridden property TYPO3Fluid\\Fluid\\Core\\ViewHelper\\AbstractViewHelper\:\:\$escapeChildren\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: ../Classes/ViewHelpers/Variable/SetViewHelper.php

@@ -22,7 +22,7 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 class MergeViewHelper extends AbstractViewHelper
 {
     /**
-     * @var bool
+     * @var bool|null
      */
     protected $escapeChildren = false;
 
@@ -34,7 +34,7 @@ class MergeViewHelper extends AbstractViewHelper
     /**
      * @return void
      */
-    public function initializeArguments()
+    public function initializeArguments(): void
     {
         $this->registerArgument(
             'a',
@@ -69,7 +69,7 @@ class MergeViewHelper extends AbstractViewHelper
         );
         $b = IteratorUtility::arrayFromArrayOrTraversableOrCSV($arguments['b'], $arguments['useKeys']);
         ArrayUtility::mergeRecursiveWithOverrule($a, $b);
-        if (!empty($arguments['as'])) {
+        if (!empty($arguments['as']) && !is_null($this->renderingContext)) {
             $variableProvider = $this->renderingContext->getVariableProvider();
             $variableProvider->add($arguments['as'], $a);
             return '';

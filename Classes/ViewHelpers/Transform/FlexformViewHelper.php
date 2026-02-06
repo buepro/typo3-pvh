@@ -22,7 +22,7 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 class FlexformViewHelper extends AbstractViewHelper
 {
     /**
-     * @var bool
+     * @var bool|null
      */
     protected $escapeChildren = false;
 
@@ -39,7 +39,7 @@ class FlexformViewHelper extends AbstractViewHelper
     /**
      * @return void
      */
-    public function initializeArguments()
+    public function initializeArguments(): void
     {
         $this->registerArgument(
             'data',
@@ -62,7 +62,7 @@ class FlexformViewHelper extends AbstractViewHelper
         /** @var array{data: string, as: string} $arguments */
         $arguments = $this->arguments;
         $transformed = $this->flexFormService->convertFlexFormContentToArray($arguments['data']);
-        if (!empty($arguments['as'])) {
+        if (!empty($arguments['as']) && !is_null($this->renderingContext)) {
             $variableProvider = $this->renderingContext->getVariableProvider();
             $variableProvider->add($arguments['as'], $transformed);
             return '';

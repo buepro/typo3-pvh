@@ -59,7 +59,7 @@ class GetViewHelper extends AbstractViewHelper
     /**
      * @return void
      */
-    public function initializeArguments()
+    public function initializeArguments(): void
     {
         $this->registerArgument('name', 'string', 'Name of variable to retrieve');
         $this->registerArgument(
@@ -74,6 +74,9 @@ class GetViewHelper extends AbstractViewHelper
      */
     public function render()
     {
+        if (is_null($this->renderingContext)) {
+            throw new \InvalidArgumentException('Rendering context not available', 1770369205);
+        }
         $variableProvider = $this->renderingContext->getVariableProvider();
         /** @var string $name */
         $name = $this->arguments['name'];

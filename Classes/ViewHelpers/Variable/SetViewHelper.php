@@ -60,14 +60,14 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 class SetViewHelper extends AbstractViewHelper
 {
     /**
-     * @var bool
+     * @var bool|null
      */
     protected $escapeChildren = false;
 
     /**
      * @return void
      */
-    public function initializeArguments()
+    public function initializeArguments(): void
     {
         $this->registerArgument('value', 'mixed', 'Value to set');
         $this->registerArgument('name', 'string', 'Name of variable to assign', true);
@@ -82,6 +82,9 @@ class SetViewHelper extends AbstractViewHelper
         $name = $this->arguments['name'];
         /** @var ?mixed $value */
         $value = $this->arguments['value'] ?? $this->renderChildren();
+        if (is_null($this->renderingContext)) {
+            throw new \InvalidArgumentException('Rendering context not available', 1770369330);
+        }
         $variableProvider = $this->renderingContext->getVariableProvider();
         if (false === strpos($name, '.')) {
             if (true === $variableProvider->exists($name)) {

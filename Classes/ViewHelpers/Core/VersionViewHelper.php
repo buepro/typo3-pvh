@@ -23,7 +23,7 @@ class VersionViewHelper extends AbstractViewHelper
     /**
      * @return void
      */
-    public function initializeArguments()
+    public function initializeArguments(): void
     {
         $this->registerArgument(
             'as',
@@ -40,7 +40,7 @@ class VersionViewHelper extends AbstractViewHelper
         /** @var array{as: ?string} $arguments */
         $arguments = $this->arguments;
         $result = VersionNumberUtility::convertVersionNumberToInteger(VersionNumberUtility::getNumericTypo3Version());
-        if (!empty($arguments['as'])) {
+        if (!empty($arguments['as']) && $this->renderingContext !== null) {
             $variableProvider = $this->renderingContext->getVariableProvider();
             $variableProvider->add($arguments['as'], $result);
             return '';

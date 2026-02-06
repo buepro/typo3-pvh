@@ -43,6 +43,9 @@ class PregReplaceViewHelper extends AbstractViewHelper
         if (!is_string($subject)) {
             throw new \InvalidArgumentException('The subject must be a string or a string-formatted string', 1729353609);
         }
+        if (is_null($this->renderingContext)) {
+            throw new \InvalidArgumentException('The rendering context must be available', 1770368456);
+        }
         $result = preg_replace($arguments['pattern'], $arguments['replacement'], $subject);
         return static::finalizeRenderStaticWithAsArgument($arguments, $this->renderingContext, $result);
     }

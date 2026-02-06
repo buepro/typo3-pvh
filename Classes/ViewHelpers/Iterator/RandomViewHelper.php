@@ -24,7 +24,7 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 class RandomViewHelper extends AbstractViewHelper
 {
     /**
-     * @var bool
+     * @var bool|null
      */
     protected $escapeChildren = false;
 
@@ -36,7 +36,7 @@ class RandomViewHelper extends AbstractViewHelper
     /**
      * @return void
      */
-    public function initializeArguments()
+    public function initializeArguments(): void
     {
         $this->registerArgument(
             'subject',
@@ -82,7 +82,7 @@ class RandomViewHelper extends AbstractViewHelper
                 $result = array_intersect_key($subject, $keys);
             }
         }
-        if (!empty($arguments['as'])) {
+        if (!empty($arguments['as']) && !is_null($this->renderingContext)) {
             $variableProvider = $this->renderingContext->getVariableProvider();
             $variableProvider->add($arguments['as'], $result);
             return '';
