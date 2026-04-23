@@ -38,9 +38,10 @@ test_combination() {
         return 1;
     }
     # Setup system with `ddev composer update`
-    echo -e "${YELLOW}Running 'ddev composer update' ...${NC}"
-    ddev composer update || {
-        echo -e "${RED}Error: 'ddev composer update' failed${NC}";
+    # @see https://forge.typo3.org/issues/109666
+    echo -e "${YELLOW}Running 'ddev composer update --no-plugins && ddev composer update' ...${NC}"
+    ddev composer update --no-plugins && ddev composer update || {
+        echo -e "${RED}Error: 'ddev composer update --no-plugins && ddev composer update' failed${NC}";
         return 1;
     }
     # Run tests with `ddev composer ci`

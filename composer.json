@@ -21,7 +21,7 @@
     ],
     "require": {
         "php": ">=8.2.0",
-        "typo3/cms-core": "^13.4 || ^14.0"
+        "typo3/cms-core": "^13.4 || ^14.3"
     },
 	"require-dev": {
         "ergebnis/composer-normalize": "^2.43",
@@ -35,8 +35,8 @@
         "roave/security-advisories": "dev-latest",
         "typo3/cms-base-distribution": "^13.4 || ^14.0",
         "typo3/cms-core": "^14",
-        "typo3/cms-lowlevel": "^13.4 || ^14.0",
-        "typo3/cms-recycler": "^13.4 || ^14.0",
+        "typo3/cms-lowlevel": "^13.4 || ^14.3",
+        "typo3/cms-recycler": "^13.4 || ^14.3",
         "typo3/testing-framework": "^9.0"
     },
     "config": {
@@ -56,6 +56,10 @@
         },
         "typo3/cms": {
             "extension-key": "pvh",
+            "Package": {
+                "providesPackages": {}
+            },
+            "version": "4.0.0-dev",
             "web-dir": ".build/public"
         }
     },
