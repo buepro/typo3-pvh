@@ -24,6 +24,7 @@
         "typo3/cms-core": "^13.4 || ^14.3"
     },
 	"require-dev": {
+        "buepro/typo3-ci": "^0.1.0",
         "ergebnis/composer-normalize": "^2.43",
         "friendsofphp/php-cs-fixer": "^3.9",
         "overtrue/phplint": "^9.6",
