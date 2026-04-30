@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 namespace Buepro\Pvh\ViewHelpers\Transform;
 
-use TYPO3\CMS\Core\Service\FlexFormService;
+use TYPO3\CMS\Core\Configuration\FlexForm\FlexFormTools;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 /**
@@ -32,7 +32,7 @@ class FlexformViewHelper extends AbstractViewHelper
     protected $escapeOutput = false;
 
     public function __construct(
-        private FlexFormService $flexFormService
+        private FlexFormTools $flexFormTools
     ) {
     }
 
@@ -43,7 +43,7 @@ class FlexformViewHelper extends AbstractViewHelper
     {
         $this->registerArgument(
             'data',
-            'string',
+            'string|array',
             'The flexform data',
             true
         );
@@ -61,12 +61,15 @@ class FlexformViewHelper extends AbstractViewHelper
     {
         /** @var array{data: string, as: string} $arguments */
         $arguments = $this->arguments;
-        $transformed = $this->flexFormService->convertFlexFormContentToArray($arguments['data']);
+        $flexFormArray = $arguments['data'];
+        if (is_string($arguments['data'])) {
+            $flexFormArray = $this->flexFormTools->convertFlexFormContentToArray($arguments['data']);
+        }
         if (!empty($arguments['as']) && !is_null($this->renderingContext)) {
             $variableProvider = $this->renderingContext->getVariableProvider();
-            $variableProvider->add($arguments['as'], $transformed);
+            $variableProvider->add($arguments['as'], $flexFormArray);
             return '';
         }
-        return $transformed;
+        return $flexFormArray;
     }
 }
