@@ -1,5 +1,5 @@
 name: pvh
-type: php
+type: typo3
 docroot: .build/public
 php_version: "8.4"
 webserver_type: apache-fpm
